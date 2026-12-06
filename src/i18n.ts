@@ -100,7 +100,9 @@ const loadUploaded = (language: string) => {
 
 const loadBundled = async (language: string, namespace: string): Promise<Record<string, string>> => {
   if (!bundledLanguages.includes(language)) return {};
-  const response = await fetch(`/locales/${language}/${namespace}.json`);
+  // no-cache: revalidate with the server (ETag) so a deployed text change shows at once;
+  // nginx sends no Cache-Control, and browsers would otherwise reuse the old file for days.
+  const response = await fetch(`/locales/${language}/${namespace}.json`, { cache: 'no-cache' });
   if (response.status === 404 || !response.headers.get('content-type')?.includes('json')) {
     return {}; // No such namespace (the dev server answers index.html)
   }
