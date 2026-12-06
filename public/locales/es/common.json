@@ -50,5 +50,5 @@
   "confirm_password": "Confirmar nueva contraseña",
   "new_password_confirm_placeholder": "$t(confirm_password)",
   "something_went_wrong": "¡Algo salió mal!",
-  "download_apk_link": "Descargar aplicación Android (APK)"
+  "download_apk_link": "Descargar la aplicación Android"
 }
