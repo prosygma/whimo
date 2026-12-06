@@ -4,6 +4,9 @@ import { ArrowLeftIcon, ArrowDownTrayIcon, ShieldCheckIcon, DevicePhoneMobileIco
 import Button from '../components/uikit/Button.tsx';
 import { useNavigate } from 'react-router';
 
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=whimo.camertrace.cm';
+const APK_URL = 'https://github.com/prosygma/whimo-android/releases/download/apk-69/camertrace_69.apk';
+
 const Download: React.FC = () => {
   const { t } = useTranslation(['download', 'common']);
   const navigate = useNavigate();
@@ -29,21 +32,46 @@ const Download: React.FC = () => {
           <div className="flex items-start gap-3">
             <ShieldCheckIcon className="w-6 h-6 text-primary shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-semibold text-surface-dark">{t('banner_title')}</h3>
+              <h3 className="font-semibold text-surface-dark">{t('play_title')}</h3>
               <p className="text-sm text-gray-70 mt-1">
-                {t('banner_desc')}
+                {t('play_desc')}
               </p>
             </div>
           </div>
-          
+
           <a
-            href="https://github.com/prosygma/whimo-android/releases/download/apk-69/camertrace_69.apk"
-            className="w-full flex items-center justify-center gap-2 text-white bg-primary hover:bg-primary-hover active:bg-primary-active py-3.5 px-6 rounded-lg font-medium text-center transition-all shadow-md mt-2"
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-3 text-white bg-gray-100 hover:bg-gray-90 py-3.5 px-6 rounded-lg font-medium text-center transition-all shadow-md mt-2"
           >
-            <ArrowDownTrayIcon className="w-5 h-5 animate-bounce" />
+            <svg className="w-6 h-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#00D7FE" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z" />
+              <path fill="#00F076" d="m16.8 8.6-3.4 3.4-9.8-10.2c.3-.2.8-.2 1.2 0l12 6.8z" />
+              <path fill="#FF3A44" d="m16.8 15.4-12 6.8c-.4.2-.9.2-1.2 0l9.8-10.2 3.4 3.4z" />
+              <path fill="#FFD500" d="M21 12c0 .5-.3.9-.7 1.1l-3.5 2.3-3.4-3.4 3.4-3.4 3.5 2.3c.4.2.7.6.7 1.1z" />
+            </svg>
+            {t('play_btn')}
+          </a>
+        </div>
+
+        <div className="border border-gray-20 rounded-xl p-5 flex flex-col gap-4">
+          <div>
+            <h3 className="font-semibold text-surface-dark">{t('apk_title')}</h3>
+            <p className="text-sm text-gray-70 mt-1">
+              {t('apk_desc')}
+            </p>
+          </div>
+
+          <a
+            href={APK_URL}
+            className="w-full flex items-center justify-center gap-2 text-primary border border-primary hover:bg-primary-subtle py-3 px-6 rounded-lg font-medium text-center transition-all"
+          >
+            <ArrowDownTrayIcon className="w-5 h-5" />
             {t('download_btn')}
           </a>
 
+          <p className="text-sm text-gray-70">{t('apk_to_play_note')}</p>
           <p className="text-sm text-gray-70">{t('uninstall_old_app')}</p>
         </div>
 
