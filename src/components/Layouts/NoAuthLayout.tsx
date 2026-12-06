@@ -5,6 +5,8 @@ import { useTokens } from '../../hooks/useTokens.ts';
 import { authGoogle } from '../../api/auth.ts';
 import { brand } from '../../brand';
 
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=whimo.camertrace.cm';
+
 const heroGradient = 'linear-gradient(to bottom, var(--color-hero-start), var(--color-hero-end))';
 const heroBackground = brand.heroWatermark ? `url("${brand.heroWatermark}"), ${heroGradient}` : heroGradient;
 
@@ -70,15 +72,25 @@ const NoAuthLayout: React.FC = () => {
         </div>
 
         <div className="w-full mt-auto pt-6 border-t border-white/15">
-          <Link
-            to="/download"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-sm transition-all shadow-sm backdrop-blur-xs hover:scale-105"
-          >
-            <svg className="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24">
-              <path d="M17.523 15.3l1.82-3.15c.16-.28.06-.63-.22-.79-.28-.16-.63-.06-.79.22L16.5 14.73C15.15 13.9 13.61 13.43 12 13.43s-3.15.47-4.5 1.3l-1.83-3.16c-.16-.28-.51-.38-.79-.22-.28.16-.38.51-.22.79l1.82 3.15C3.89 16.92 2 19.74 2 23h20c0-3.26-1.89-6.08-4.47-7.7zM7 20c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm10 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zM12 2.01c-3.12 0-5.75 2.19-6.42 5.12h12.84c-.67-2.93-3.3-5.12-6.42-5.12z" />
-            </svg>
-            {t('download_apk_link')}
-          </Link>
+          <div className="flex flex-col items-center gap-2.5">
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-gray-100 hover:bg-gray-90 border border-white/25 text-white font-medium text-sm transition-all shadow-md hover:scale-105"
+            >
+              <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#00D7FE" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z" />
+                <path fill="#00F076" d="m16.8 8.6-3.4 3.4-9.8-10.2c.3-.2.8-.2 1.2 0l12 6.8z" />
+                <path fill="#FF3A44" d="m16.8 15.4-12 6.8c-.4.2-.9.2-1.2 0l9.8-10.2 3.4 3.4z" />
+                <path fill="#FFD500" d="M21 12c0 .5-.3.9-.7 1.1l-3.5 2.3-3.4-3.4 3.4-3.4 3.5 2.3c.4.2.7.6.7 1.1z" />
+              </svg>
+              {t('play_store_btn')}
+            </a>
+            <Link to="/download" className="text-xs text-white opacity-80 hover:opacity-100 underline underline-offset-2">
+              {t('download_apk_alternative')}
+            </Link>
+          </div>
         </div>
       </div>
       <div className="flex flex-col justify-center items-center w-full px-4 py-12 lg:py-16 lg:px-10 min-h-[60vh] lg:min-h-screen">
