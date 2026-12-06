@@ -50,5 +50,6 @@
   "confirm_password": "Confirm new password",
   "new_password_confirm_placeholder": "$t(confirm_password)",
   "something_went_wrong": "Something went wrong!",
-  "download_apk_link": "Download Android App (APK)"
+  "play_store_btn": "Get it on Google Play",
+  "download_apk_alternative": "Alternative: download the APK"
 }
